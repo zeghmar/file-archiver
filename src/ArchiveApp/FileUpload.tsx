@@ -22,11 +22,13 @@ const FileUpload = ({ onUpload }: Props) => {
       const content = reader.result as string;
 
       const fileData: FileData = {
-        id: Date.now(),
-        name: file.name,
-        size: file.size,
-        type: file.type,
-        content, // base64
+        id: Date.now,
+      name: file.name,
+     size: file.size,
+      type: file.type,
+     createdAt: new Date().toISOString(),
+      
+      rawFile: file,
       };
 
       onUpload(fileData);
